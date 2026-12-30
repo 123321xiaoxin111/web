@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.digitalmall.mapper.AddressMapper">
+
+    <select id="selectByUserId" resultType="com.example.digitalmall.entity.Address">
+        SELECT id, user_id, receiver, phone, province, city, district,
+               detail, is_default, create_time, update_time
+        FROM address
+        WHERE user_id = #{userId}
+        ORDER BY is_default DESC, update_time DESC
+    </select>
+
+    <select id="selectByIdAndUserId" resultType="com.example.digitalmall.entity.Address">
+        SELECT id, user_id, receiver, phone, province, city, district,
+               detail, is_default, create_time, update_time
+        FROM address
+        WHERE id = #{id} AND user_id = #{userId}
+    </select>
+
+    <insert id="insert" parameterType="com.example.digitalmall.entity.Address"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO address
+        (user_id, receiver, phone, province, city, district, detail, is_default)
+        VALUES
+        (#{userId}, #{receiver}, #{phone}, #{province}, #{city},
+         #{district}, #{detail}, #{isDefault})
+    </insert>
+
+    <update id="updateByIdAndUserId" parameterType="com.example.digitalmall.entity.Address">
+        UPDATE address
+        <set>
+            <if test="receiver != null and receiver != ''">
+                receiver = #{receiver},
+            </if>
+            <if test="phone != null and phone != ''">
+                phone = #{phone},
+            </if>
+            <if test="province != null and province != ''">
+                province = #{province},
+            </if>
+            <if test="city != null and city != ''">
+                city = #{city},
+            </if>
+            <if test="district != null and district != ''">
+                district = #{district},
+            </if>
+            <if test="detail != null and detail != ''">
+                detail = #{detail},
+            </if>
+            <if test="isDefault != null">
+                is_default = #{isDefault},
+            </if>
+        </set>
+        WHERE id = #{id} AND user_id = #{userId}
+    </update>
+
+    <delete id="deleteByIdAndUserId">
+        DELETE FROM address
+        WHERE id = #{id} AND user_id = #{userId}
+    </delete>
+
+    <update id="clearDefault">
+        UPDATE address
+        SET is_default = 0
+        WHERE user_id = #{userId}
+    </update>
+
+    <update id="setDefault">
+        UPDATE address
+        SET is_default = 1
+        WHERE id = #{id} AND user_id = #{userId}
+    </update>
+
+</mapper>
